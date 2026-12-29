@@ -2,7 +2,7 @@
 
 **Escanea un código QR y abre unas instrucciones que puedes tocar, leer en tu idioma y ayudar a mejorar.**
 
-[Read in English](README.md)
+**[Ver la web](https://carlospcharlie.github.io/the-future-of-instructions/)** · **[Probar la guía del reloj](https://carlospcharlie.github.io/the-future-of-instructions/guides/garmin-vivoactive-5/)** · [Read in English](README.md)
 
 ![La guía interactiva: un reloj en 3D dentro de un círculo blanco, con botones para practicar al lado](assets/guide-desktop.jpg)
 
@@ -31,7 +31,7 @@ Un manual impreso queda cerrado el día que se imprime. Un código en la caja pu
 
 <img src="qr/garmin-vivoactive-5.svg" width="180" alt="Código QR de la guía del reloj">
 
-El código abre la web publicada, así que funciona cuando se activa GitHub Pages.
+Escanéalo o [abre la guía aquí](https://carlospcharlie.github.io/the-future-of-instructions/guides/garmin-vivoactive-5/).
 
 ## Cambiar los textos
 

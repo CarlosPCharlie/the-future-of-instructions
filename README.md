@@ -2,7 +2,7 @@
 
 **Scan a QR code. Get instructions you can touch, read in your language, and help improve.**
 
-[Leer en español](README.es.md)
+**[Visit the site](https://carlospcharlie.github.io/the-future-of-instructions/)** · **[Try the watch guide](https://carlospcharlie.github.io/the-future-of-instructions/guides/garmin-vivoactive-5/)** · [Leer en español](README.es.md)
 
 ![The interactive watch guide: a 3D watch in a white circle, with practice buttons beside it](assets/guide-desktop.jpg)
 
@@ -33,7 +33,7 @@ A printed manual is finished the day it is printed. A code on the box can lead t
 
 <img src="qr/garmin-vivoactive-5.svg" width="180" alt="QR code for the watch guide">
 
-The code opens the published site, so it works once GitHub Pages is on. See [QR codes](docs/qr-codes.md).
+Scan it, or [open the guide here](https://carlospcharlie.github.io/the-future-of-instructions/guides/garmin-vivoactive-5/). See [QR codes](docs/qr-codes.md) before printing one.
 
 ## Change the text
 

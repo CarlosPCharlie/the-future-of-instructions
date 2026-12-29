@@ -4,9 +4,9 @@ The code for the watch guide points to:
 
 `https://carlospcharlie.github.io/the-future-of-instructions/guides/garmin-vivoactive-5/`
 
-## Before the code works
+## If you copy this project
 
-The site has to be public. In the repository on GitHub:
+A code only works when its site is public. This one already is. In your own copy on GitHub:
 
 1. **Settings › General › Danger Zone › Change visibility**, and make it public. (On a free GitHub account, Pages needs a public repository.)
 2. **Settings › Pages**. Under *Branch*, choose `main` and `/ (root)`, and save.

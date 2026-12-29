@@ -7,6 +7,7 @@
 - [x] Text in simple files that can be edited without programming
 - [x] QR code for the guide
 - [x] Template for new guides
+- [x] Public site
 
 ## Next
 
@@ -14,7 +15,7 @@
 - [ ] Try it on real phones, old ones included
 - [ ] Have native speakers review the French and Italian
 - [ ] Compare the menu names with a real watch in each language
-- [ ] Make the site public and test a printed code
+- [ ] Test a printed code with two phones
 
 ## Later
 
