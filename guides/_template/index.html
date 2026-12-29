@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Name of the product</title>
+<style>
+html{font-size:19px;background:#c9c4ff}html.l{font-size:24px}html.xl{font-size:28px}
+*{box-sizing:border-box}
+body{margin:0;color:#08282c;font:1rem/1.5 Verdana,sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(../../assets/background.jpg) center/100% 100%}
+header{background:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+h1{font-size:1.3rem;margin:0;flex:1 1 12rem}
+button,select{font:inherit;font-size:max(16px,.9rem);font-weight:700;min-height:44px;min-width:44px;border:2px solid #08383d;border-radius:12px;background:#fff;color:inherit;cursor:pointer}
+main{max-width:46rem;margin:auto;padding:24px 16px;display:grid;gap:12px}
+details{background:#fff;border-radius:18px;padding:0 20px}
+summary{cursor:pointer;padding:16px 0;font-weight:700;font-size:1.15rem}
+summary small{display:block;font-weight:400;font-size:.9rem}
+details>div{padding-bottom:16px}
+.path span{display:inline-block;border:2px solid #bdb8e0;border-radius:10px;padding:2px 10px;margin:4px 6px 4px 0;font-weight:700}
+:focus-visible{outline:4px solid #c42d14;outline-offset:2px}
+</style></head><body>
+<header><h1>Name of the product</h1>
+<select id="lang" aria-label="Language"></select>
+<button data-size="">A</button><button data-size="l" aria-label="Large text">A+</button><button data-size="xl" aria-label="Very large text">A++</button></header>
+<main id="guide"></main>
+<script>
+// One entry per file in content/
+const LANGUAGES = { en: 'English', es: 'Español' };
+
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const inline = s => esc(s)
+  .replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>')
+  .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const list = (tag, lines, mark) => `<${tag}>${lines.map(l => `<li>${inline(l.replace(mark, ''))}</li>`).join('')}</${tag}>`;
+
+function block(text) {
+  const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+  if (!lines.length) return '';
+  if (lines[0][0] === '→') return `<p class="path">${lines.join(' ').slice(1).split('›').map(x => `<span>${inline(x.trim())}</span>`).join('')}</p>`;
+  if (lines.every(l => /^\d+\. /.test(l))) return list('ol', lines, /^\d+\. /);
+  if (lines.every(l => /^- /.test(l))) return list('ul', lines, /^- /);
+  return `<p>${inline(lines.join(' '))}</p>`;
+}
+
+function section(text) {
+  const [title, ...rest] = text.split('\n');
+  const parts = rest.join('\n').replace(/<!--[\s\S]*?-->/g, '').trim().split(/\n{2,}/);
+  const summary = parts[0][0] === '>' ? parts.shift().replace(/^>\s?/gm, '') : '';
+  return `<details><summary>${esc(title)}<small>${inline(summary)}</small></summary><div>${parts.map(block).join('')}</div></details>`;
+}
+
+async function show(lang) {
+  const guide = document.getElementById('guide');
+  try {
+    const r = await fetch(`content/${lang}.md`, { cache: 'no-cache' });
+    if (!r.ok) throw new Error(r.status);
+    guide.innerHTML = (await r.text()).replace(/\r/g, '').split(/^## /m).slice(1).map(section).join('');
+    document.documentElement.lang = lang;
+  } catch { guide.textContent = 'The text could not load. Reload the page.'; }
+}
+
+const select = document.getElementById('lang');
+select.innerHTML = Object.entries(LANGUAGES).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+select.onchange = () => show(select.value);
+document.querySelectorAll('[data-size]').forEach(b => b.onclick = () => document.documentElement.className = b.dataset.size);
+show(select.value);
+</script></body></html>

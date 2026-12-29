@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Future of Instructions</title>
+<meta name="description" content="Scan a QR code, get living instructions: interactive, multilingual manuals anyone can read and improve.">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+html{font-size:19px;background:#c9c4ff}*{box-sizing:border-box;min-width:0}
+body{margin:0;color:#08282c;font:1rem/1.5 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(assets/background.jpg) center/100% 100%}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(2.1rem,5.4vw,3.3rem);line-height:1.02;text-wrap:balance}h2{font-size:clamp(1.6rem,3.6vw,2.2rem);line-height:1.08;text-wrap:balance}h3{font-size:1.2rem;line-height:1.2}
+.band{padding:clamp(32px,5vw,72px) max(16px,calc(50vw - 560px))}
+nav{background:#fff;display:flex;gap:1rem;align-items:center;justify-content:space-between;padding:8px max(16px,calc(50vw - 560px));font-weight:700}
+a{color:inherit;text-underline-offset:3px}.b,nav button{display:inline-flex;align-items:center;min-height:50px;border:2px solid #08383d;border-radius:14px;padding:.4rem 1.1rem;font:inherit;font-weight:700;text-decoration:none;color:#08282c;background:#fff;cursor:pointer}.b.p{background:#08383d;color:#fff}nav button{min-height:44px}
+:focus-visible{outline:4px solid #c42d14;outline-offset:2px}.row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}
+#top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:2rem 3rem;align-items:center}#top p{margin-top:1rem;max-width:34ch;font-size:1.15rem}
+#scene{position:relative;aspect-ratio:1/.94}#leaf{position:absolute;left:2%;top:16%;width:50%;background:#fff;border-radius:14px;padding:6% 6% 5%;transform:rotate(-5deg);box-shadow:0 24px 50px #5a4bb540}#leaf img{display:block;width:100%}#leaf b{display:block;text-align:center;line-height:1.15;font-size:clamp(.85rem,1.7vw,1.1rem);margin-top:.3rem}
+#phone{position:absolute;right:4%;top:0;height:100%;aspect-ratio:390/800;background:#0b0f10;border-radius:30px;padding:9px;box-shadow:0 30px 60px #2b1f7a59}#phone img{display:block;width:100%;height:100%;object-fit:cover;border-radius:22px}
+.card{background:#fff;border-radius:26px;padding:clamp(1.2rem,3vw,2.2rem)}#why{max-width:62ch}#why p{margin-top:.9rem}
+#how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.4rem;list-style:none;padding:0}#how li{background:#fff;border-radius:22px;padding:1.3rem}#how svg{width:64px;height:64px;fill:none;stroke:#08383d;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;margin-bottom:.7rem}#how p{margin-top:.4rem}
+#try{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.4rem 2rem;align-items:center}#try>img{width:190px}#try p{margin-top:.5rem;max-width:56ch}
+footer{background:#fff;font-size:.88rem}
+[lang=es] .en,[lang=en] .es{display:none!important}
+@media(max-width:800px){#top,#how{grid-template-columns:minmax(0,1fr)}#scene{max-width:480px;width:100%;margin:auto}}@media(max-width:560px){#try{grid-template-columns:minmax(0,1fr)}#phone{border-radius:22px;padding:6px}#phone img{border-radius:17px}}
+</style></head><body>
+<nav><span class="en">The Future of Instructions</span><span class="es">El futuro de las instrucciones</span><button id="lang"></button></nav>
+<main>
+<section class="band" id="top"><div>
+<h1><span class="en">The Future of Instructions</span><span class="es">El futuro de las instrucciones</span></h1>
+<p class="en">Scan a code. Get a manual you can touch, read in your language and help improve.</p>
+<p class="es">Escanea un código y abre un manual que puedes tocar, leer en tu idioma y ayudar a mejorar.</p>
+<div class="row"><a class="b p" href="guides/garmin-vivoactive-5/"><span class="en">Try the first guide</span><span class="es">Probar la primera guía</span></a><a class="b" href="https://github.com/CarlosPCharlie/the-future-of-instructions"><span class="en">See the project on GitHub</span><span class="es">Ver el proyecto en GitHub</span></a></div></div>
+<div id="scene"><div id="leaf"><img src="qr/garmin-vivoactive-5.svg" alt="QR code for the watch guide / Código QR de la guía del reloj"><b class="en">Scan for help with your watch</b><b class="es">Escanea para aprender a usar tu reloj</b></div>
+<div id="phone"><img src="assets/guide-phone.jpg" alt="The watch guide on a phone / La guía del reloj en un móvil"></div></div></section>
+
+<section class="band" style="padding-top:0"><div class="card"><div id="why">
+<h2><span class="en">It started with my father’s watch</span><span class="es">Todo empezó con el reloj de mi padre</span></h2>
+<div class="en"><p>My father has a Garmin watch, and he had trouble understanding it. What do the calories mean? How do you change the watch face? Does he need the paid option?</p><p>The answers were in the manual. The manual was the problem. So I made him a guide he could touch, with large text and plain words.</p><p>Then I thought: every product should come with one of these.</p></div>
+<div class="es"><p>Mi padre tiene un reloj Garmin y le costaba entenderlo. ¿Qué significan las calorías? ¿Cómo se cambia la esfera? ¿Le hace falta la opción de pago?</p><p>Las respuestas estaban en el manual. El problema era el manual. Así que le hice una guía que pudiera tocar, con letra grande y palabras sencillas.</p><p>Y pensé: todos los productos deberían traer una.</p></div>
+</div></div></section>
+
+<section class="band" style="padding-top:0"><h2><span class="en">How it works</span><span class="es">Cómo funciona</span></h2>
+<ul id="how">
+<li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 22V8h14M42 8h14v14M56 42v14H42M22 56H8V42M20 20h10v10H20zM36 20h8v8h-8zM20 36h8v8h-8zM36 36h4M44 36v8M36 44h2"/></svg><h3><span class="en">Scan the code</span><span class="es">Escanea el código</span></h3><p class="en">It sits on the box or the product, where the paper manual is today.</p><p class="es">Va en la caja o en el producto, donde hoy está el manual de papel.</p></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M26 36V14a5 5 0 0 1 10 0v16l12 3c4 1 6 4 5 8l-3 15H28L15 41c-3-4 2-8 6-5zM18 20a14 14 0 1 1 26 0"/></svg><h3><span class="en">Practise without fear</span><span class="es">Practica sin miedo</span></h3><p class="en">Press the buttons of a copy on the screen. Nothing can go wrong.</p><p class="es">Aprieta los botones de una copia en la pantalla. No puedes estropear nada.</p></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 54l4-14L42 12l10 10-28 28zM36 18l10 10M34 54h20"/></svg><h3><span class="en">Make it better</span><span class="es">Mejórala</span></h3><p class="en">Something confusing? Suggest a change. Once it is approved, everyone sees the better version.</p><p class="es">¿Algo no se entiende? Propón un cambio. Cuando se aprueba, todos ven la versión buena.</p></li></ul></section>
+
+<section class="band" style="padding-top:0"><div class="card" id="try"><img src="qr/garmin-vivoactive-5.svg" alt=""><div>
+<h2><span class="en">Make one for something you know well</span><span class="es">Haz una de algo que conozcas bien</span></h2>
+<p class="en">A washing machine, a hearing aid, a TV remote. There is a template to copy, and you only have to write the text.</p><p class="es">Una lavadora, un audífono, el mando de la tele. Hay una plantilla para copiar y solo tienes que escribir los textos.</p>
+<div class="row"><a class="b" href="https://github.com/CarlosPCharlie/the-future-of-instructions/blob/main/docs/add-a-guide.md"><span class="en">How to add a guide</span><span class="es">Cómo añadir una guía</span></a></div></div></div></section>
+</main>
+<footer class="band" style="padding-block:28px"><p class="en">Independent project, not made or approved by Garmin. Garmin and vívoactive are trademarks of Garmin.</p><p class="es">Proyecto independiente, no hecho ni aprobado por Garmin. Garmin y vívoactive son marcas de Garmin.</p></footer>
+<script>
+{const h=document.documentElement,b=document.getElementById('lang'),set=l=>{h.lang=l;b.textContent=l=='es'?'English':'Español';document.title=l=='es'?'El futuro de las instrucciones':'The Future of Instructions';try{localStorage.setItem('foi-lang',l)}catch(e){}};
+let l=(navigator.language||'').startsWith('es')?'es':'en';try{l=localStorage.getItem('foi-lang')||l}catch(e){}set(l=='es'?'es':'en');b.onclick=()=>set(h.lang=='es'?'en':'es')}
+</script></body></html>
